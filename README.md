@@ -1,29 +1,17 @@
-Dessert Clicker app
-=====================
+# Dessert Clicker – Práctica: ViewModel
 
-Code for Android Basics with Compose Codelab.
+**Asignatura:** Aplicaciones Móviles Nativas – ULEAM (Paralelo A)
+**Estudiante:** Leonardo David Ortiz Satizabal
 
-Introduction
-------------
+Solución de la práctica [Agrega un ViewModel a Dessert Clicker](https://developer.android.com/codelabs/basic-android-kotlin-compose-practice-viewmodel),
+partiendo del código inicial de Google (rama `main` del repositorio oficial), después del codelab
+[Etapas del ciclo de vida de una actividad](https://developer.android.com/codelabs/basic-android-kotlin-compose-activity-lifecycle).
 
-Dessert Clicker is a game about making desserts.
+## Cambios realizados
+- `ui/DessertUiState.kt`: data class con todo el estado de la pantalla (ventas, ingresos, postre actual).
+- `ui/DessertViewModel.kt`: ViewModel con la lógica (`onDessertClicked`, elección del postre) y `StateFlow` de solo lectura.
+- `MainActivity.kt`: se eliminó `rememberSaveable` y `determineDessertToShow`; la UI usa `viewModel()` y `collectAsState()`.
+- Dependencia `androidx.lifecycle:lifecycle-viewmodel-compose`.
+- Pruebas unitarias en `app/src/test/.../DessertViewModelTest.kt`.
 
-Press the button, make a dessert, earn the big bucks.
-
-You use this app in the course to explore the Android lifecycle and log messages to
-the Android console (Logcat).
-
-Pre-requisites
---------------
-
-You need to know:
-- How to open, build, and run apps with Android Studio.
-- What an activity is, and how to create one in your app.
-- What the activity's onCreate() method does, and the kind of operations
-  that are performed in that method.
-
-
-Getting Started
----------------
-
-1. Download and run the app.
+El estado ahora sobrevive a la rotación de pantalla porque vive en el ViewModel.

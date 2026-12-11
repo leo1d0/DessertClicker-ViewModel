@@ -34,3 +34,14 @@ proguard-project.txt
 # Android Studio/IDEA
 *.iml
 .idea
+
+# archivos locales
+build.log
+capturas.log
+avds.txt
+compilar.bat
+capturas.bat
+publicar.bat
+publicar.log
+capturas/reporte_pruebas.html
+.kotlin/
